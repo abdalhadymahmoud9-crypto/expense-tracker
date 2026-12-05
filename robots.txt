@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdalhady-ledger.vercel.app/sitemap.xml
