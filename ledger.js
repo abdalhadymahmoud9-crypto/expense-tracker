@@ -3,14 +3,14 @@ export const CATEGORIES = ["Food", "Transport", "Study", "Fun", "Health", "Other
 
 export const toCents = (v) => {
   const n = Math.round(Number(String(v).replace(",", ".")) * 100);
-  if (!Number.isFinite(n) || n <= 0) throw new Error("Enter an amount above 0");
+  if (!Number.isFinite(n) || n <= 0) throw new Error("اكتب مبلغ أكبر من صفر");
   return n;
 };
 export const fmt = (cents) => (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function addExpense(list, { amount, category, note = "", date }) {
-  if (!CATEGORIES.includes(category)) throw new Error("Unknown category");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Bad date");
+  if (!CATEGORIES.includes(category)) throw new Error("النوع مش معروف");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("التاريخ مش مظبوط");
   return [...list, { id: `${date}-${list.length}-${Math.random().toString(36).slice(2, 6)}`, cents: toCents(amount), category, note: String(note).trim().slice(0, 60), date }];
 }
 export const removeExpense = (list, id) => list.filter((e) => e.id !== id);
