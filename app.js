@@ -7,7 +7,9 @@ let items = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; }
 let budget = Number(localStorage.getItem(BKEY)) || 0;
 let month = today().slice(0, 7);
 
-CATEGORIES.forEach((c) => $("#cat").append(new Option(c, c)));
+const CAT_AR = { Food: "أكل", Transport: "مواصلات", Study: "مذاكرة", Fun: "ترفيه", Health: "صحة", Other: "غيرها" };
+const label = (c) => CAT_AR[c] || c;
+CATEGORIES.forEach((c) => $("#cat").append(new Option(label(c), c)));
 $("#date").value = today();
 $("#month").value = month;
 
@@ -36,15 +38,15 @@ function render() {
   $("#budget").value = budget ? (budget / 100).toFixed(2) : "";
   $("#meter").className = st.state;
   $("#meter i").style.width = st.pct * 100 + "%";
-  $("#status").textContent = st.state === "none" ? "Set a monthly budget to track it."
-    : st.state === "over" ? `Over budget by ${fmt(-st.left)} EGP` : `${fmt(st.left)} EGP left`;
-  $("#avg").textContent = fmt(dailyAverage(items, month, today())) + " / day";
+  $("#status").textContent = st.state === "none" ? "حدّد ميزانية الشهر عشان تعرف فاضل لك كام."
+    : st.state === "over" ? `زوّدت عن الميزانية بـ ${fmt(-st.left)} جنيه` : `فاضل لك ${fmt(st.left)} جنيه`;
+  $("#avg").textContent = fmt(dailyAverage(items, month, today())) + " جنيه / يوم";
   const cats = byCategory(rows), big = Math.max(1, ...Object.values(cats));
   $("#cats").innerHTML = CATEGORIES.map((c) =>
-    `<li><span>${c}</span><i style="--w:${(cats[c] / big) * 100}%"></i><em>${fmt(cats[c])}</em></li>`).join("");
+    `<li><span>${label(c)}</span><i style="--w:${(cats[c] / big) * 100}%"></i><em>${fmt(cats[c])}</em></li>`).join("");
   $("#list").innerHTML = [...rows].sort((a, b) => b.date.localeCompare(a.date)).map((e) =>
-    `<li><span class="d">${e.date.slice(5)}</span><span class="n">${esc(e.note) || e.category}<small>${e.category}</small></span><b>${fmt(e.cents)}</b><button data-del="${e.id}" aria-label="Delete">✕</button></li>`).join("")
-    || `<li class="none">No expenses this month.</li>`;
+    `<li><span class="d">${e.date.slice(5)}</span><span class="n">${esc(e.note) || label(e.category)}<small>${label(e.category)}</small></span><b>${fmt(e.cents)}</b><button data-del="${e.id}" aria-label="امسح">✕</button></li>`).join("")
+    || `<li class="none">مفيش مصاريف الشهر ده. ابدأ بأول واحد.</li>`;
 }
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 render();
